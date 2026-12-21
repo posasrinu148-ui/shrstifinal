@@ -119,6 +119,30 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+### 6. Deploy the backend to Render
+
+The root `render.yaml` defines a Docker web service in Singapore with a persistent
+10 GB disk for private PDF storage. A persistent disk requires a paid Render
+service; review the plan and disk pricing before confirming deployment.
+
+1. Create a PostgreSQL database with Neon and copy its connection string. Keep it
+   private; do not commit it or paste it into chat.
+2. In Render, choose **New → Blueprint**, connect this GitHub repository, and
+   apply the Blueprint from `render.yaml`.
+3. When prompted, enter the Neon connection string for `DATABASE_URL`. Use the
+   connection string with SSL enabled (typically `sslmode=require`). Render
+   generates stable `SESSION_SECRET` and `DOWNLOAD_TOKEN_SECRET` values.
+4. After the Render service is live, open `https://<render-service>.onrender.com/health`
+   and confirm the database is PostgreSQL and the status is `ok`.
+5. Update the API rewrite destination in `frontend/vercel.json` to the new
+   Render service URL, then push the change so Vercel redeploys the frontend.
+
+The backend uses the Render disk at `/data/storage`; keep the service to one
+instance while using local disk storage. Google OAuth is not enabled by this
+Blueprint: its frontend buttons are placeholders until the OAuth flow is
+implemented and configured with credentials stored in Render's environment
+settings. Never put OAuth secrets in frontend variables or source control.
+
 ---
 
 ## Demo Instructions
