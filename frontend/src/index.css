@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+}
+
+.indic-text {
+  font-family: 'Commissioner', 'Noto Sans Telugu', 'Noto Sans Bengali', 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.85;
+}

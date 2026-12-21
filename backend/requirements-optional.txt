@@ -1,0 +1,17 @@
+# Optional Language ID, Proofreading, and TTS dependencies.
+# Install only what is compatible with your Python version and deployment environment.
+
+# Lightweight language identification fallback (supports te, bn, hi; does NOT reliably distinguish as vs bn)
+langdetect>=1.0.9
+
+# AI4Bharat IndicLID (recommended for te/bn/hi/as — typically requires Python 3.9–3.11 + PyTorch + fasttext)
+# ai4bharat-transliteration / indic-lid repo instructions vary; see README.md.
+
+# Optional self-hosted LanguageTool client (only enable with LANGUAGETOOL_URL pointing to a private server)
+# language-tool-python>=2.8.0
+
+# Optional local Hunspell spell-checker (requires system libhunspell + .dic/.aff files for te/bn/hi/as)
+# spylls>=0.1.7
+
+# Optional offline TTS (depends on OS voices installed on host)
+# pyttsx3>=2.90

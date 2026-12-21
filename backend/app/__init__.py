@@ -1,0 +1,1 @@
+"""ClearDoc FastAPI backend package."""
